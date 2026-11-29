@@ -1,6 +1,14 @@
-# Keep local credentials and editor files out of GitHub.
+
+# Keep credentials out of GitHub.
 .env
+.env.*
+!.env.example
+
+# Ignore editor and operating system files.
 .vscode/
 .DS_Store
-compose.yml
-compose.yml
+Thumbs.db
+
+# Keep uploaded product images out of GitHub.
+public/uploads/products/*
+!public/uploads/products/.gitkeep
