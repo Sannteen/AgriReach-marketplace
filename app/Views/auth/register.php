@@ -12,3 +12,21 @@
 <div id="farm-fields" class="row g-3 m-0 p-0"><?php include dirname(__DIR__) . '/components/farm-fields.php'; ?></div>
 <script>const roleSelect = document.getElementById('role'); const farmFields = document.getElementById('farm-fields'); function toggleFarmFields(){ const farmer = roleSelect.value === 'farmer'; farmFields.classList.toggle('d-none', !farmer); for(const field of farmFields.querySelectorAll('input,select')) field.disabled = !farmer; for(const id of ['parish','community','phone']) document.getElementById(id).required = farmer; } roleSelect.addEventListener('change', toggleFarmFields); toggleFarmFields();</script>
 </div><button class="btn btn-success btn-lg w-100 mt-4" type="submit">Create Account</button></form><p class="text-center mt-4 mb-0">Already registered? <a href="/login.php">Log in</a></p></div></div></section>
+
+<script>
+// Show the parish field only when "Farmer" is selected.
+(function () {
+    var role = document.getElementById('role');
+    var field = document.getElementById('parishField');
+    var select = document.getElementById('farm_parish');
+    function toggle() {
+        var isFarmer = role.value === 'farmer';
+        field.classList.toggle('d-none', !isFarmer);
+        select.required = isFarmer;
+    }
+    role.addEventListener('change', toggle);
+    toggle();
+})();
+</script>
+
+

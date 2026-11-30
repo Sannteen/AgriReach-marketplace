@@ -12,6 +12,7 @@ CREATE TABLE users (
     farm_address VARCHAR(255) NULL,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     role ENUM('farmer', 'buyer', 'admin') NOT NULL DEFAULT 'buyer',
+    farm_parish VARCHAR(40) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );

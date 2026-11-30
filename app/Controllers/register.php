@@ -3,6 +3,7 @@
 require_once dirname(__DIR__) . '/bootstrap.php';
 require_once dirname(__DIR__) . '/Core/view.php';
 require_once dirname(__DIR__) . '/Models/User.php';
+require_once dirname(__DIR__) . '/parishes.php';
 if (currentUser()) { header('Location: /index.php'); exit; }
 require_once dirname(__DIR__) . '/farm-location.php';
 $errors = [];
@@ -14,17 +15,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = trim((string)($_POST['phone'] ?? ''));
     $password = (string)($_POST['password'] ?? '');
     $role = (string)($_POST['role'] ?? 'buyer');
+    $parish = trim((string)($_POST['farm_parish'] ?? ''));
     if (mb_strlen($name) < 2 || mb_strlen($name) > 100) $errors[] = 'Enter a name between 2 and 100 characters.';
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 150) $errors[] = 'Enter a valid email address.';
     if (strlen($phone) > 20) $errors[] = 'Phone number is too long.';
     if (strlen($password) < 8) $errors[] = 'Password must contain at least 8 characters.';
     if ($password !== (string)($_POST['confirm_password'] ?? '')) $errors[] = 'Passwords do not match.';
     if (!in_array($role, ['farmer', 'buyer'], true)) $errors[] = 'Choose a valid account type.';
-    $location = farmLocation($role, $phone, $errors);
+    if ($role === 'farmer' && !in_array($parish, parishes(), true)) $errors[] = 'Choose the parish where your farm is located.';
     if (!$errors) {
         try {
             // Hash the password before saving the account to MySQL.
-            UserModel::create($name, $email, password_hash($password, PASSWORD_DEFAULT), $phone ?: null, $role, $location);
+            UserModel::create($name, $email, password_hash($password, PASSWORD_DEFAULT), $phone ?: null, $role, $role === 'farmer' ? $parish : null);
             flash('Account created successfully. Please log in.');
             header('Location: /login.php'); exit;
         } catch (PDOException $exception) {

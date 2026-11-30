@@ -140,3 +140,7 @@ function produceEmoji(string $category): string {
         default => '🥬',
     };
 }
+
+function parishes(): array {
+    return ['Kingston', 'St. Andrew', 'St. Thomas', 'Portland', 'St. Mary', 'St. Ann', 'Trelawny', 'St. James', 'Hanover', 'Westmoreland', 'St. Elizabeth', 'Manchester', 'Clarendon', 'St. Catherine'];
+}
