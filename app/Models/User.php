@@ -7,13 +7,11 @@ class UserModel {
         $stmt->execute([$email]); return $stmt->fetch();
     }
     // Create a buyer or farmer account with an already-hashed password.
-   public static function create(string $name, string $email, string $hash, ?string $phone, string $role, ?string $parish = null): void {
+    public static function create(string $name, string $email, string $hash, ?string $phone, string $role, ?string $parish = null): void {
         $stmt = db()->prepare('INSERT INTO users (full_name, email, password_hash, phone, role, farm_parish) VALUES (?, ?, ?, ?, ?, ?)');
         $stmt->execute([$name, $email, $hash, $phone, $role, $parish]);
     }
-
-    }
     // Count registered users for the administrator dashboard.
     public static function countAll(): int { return (int)db()->query('SELECT COUNT(*) FROM users')->fetchColumn(); }
-
+}
 

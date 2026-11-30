@@ -3,7 +3,7 @@
 require_once dirname(__DIR__) . '/bootstrap.php';
 require_once dirname(__DIR__) . '/Core/view.php';
 require_once dirname(__DIR__) . '/Models/User.php';
-require_once dirname(__DIR__) . '/parishes.php';
+#require_once dirname(__DIR__) . '/parishes.php';
 if (currentUser()) { header('Location: /index.php'); exit; }
 require_once dirname(__DIR__) . '/farm-location.php';
 $errors = [];
