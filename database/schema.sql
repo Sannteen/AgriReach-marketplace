@@ -1,9 +1,16 @@
+-- AgriReach Marketplace: schema for new database installations.
+
 CREATE TABLE users (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     phone VARCHAR(20),
+    farm_name VARCHAR(150) NULL,
+    parish VARCHAR(50) NULL,
+    community VARCHAR(100) NULL,
+    farm_address VARCHAR(255) NULL,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     role ENUM('farmer', 'buyer', 'admin') NOT NULL DEFAULT 'buyer',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP

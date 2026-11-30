@@ -7,7 +7,7 @@ $values = $_POST ?: ($product ?? []);
 // Format the current input value for safe display in a form field.
 if (!function_exists('field')) { function field(array $values, string $name, $default = ''): string { return e($values[$name] ?? $default); } }
 ?>
-<section class="section-space"><div class="container" style="max-width:820px"><a href="/dashboard.php" class="text-success">← Back to Dashboard</a><h1 class="h2 mt-3 mb-4"><?= e($pageTitle) ?></h1>
+<section class="section-space"><div class="container" style="max-width:820px"><a href="<?= !empty($isAdmin) ? '/admin.php' : '/dashboard.php' ?>" class="text-success">← Back to Dashboard</a><h1 class="h2 mt-3 mb-4"><?= e($pageTitle) ?></h1>
 <?php if ($errors): ?><div class="alert alert-danger"><ul class="mb-0"><?php foreach ($errors as $error): ?><li><?= e($error) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
 <!-- Save the product details through a protected POST request. -->
 <form method="post" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm"><input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>"><div class="row g-3">

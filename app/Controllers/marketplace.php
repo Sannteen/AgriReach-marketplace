@@ -11,7 +11,10 @@ if (strlen($search) > 100) $search = substr($search, 0, 100);
 if ($category !== '' && !in_array($category, $categories, true)) $category = '';
 
 // Ask the Product model to safely search the database.
-$products = ProductModel::search($search, $category);
+require_once dirname(__DIR__) . '/farm-location.php';
+$parish = (string)($_GET['parish'] ?? '');
+if (!in_array($parish, jamaicanParishes(), true)) $parish = '';
+$products = ProductModel::search($search, $category, $parish);
 
 
 

@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         // Find the user account by email using a prepared statement.
         $account = UserModel::byEmail($email);
-        if (!$account || !password_verify($password, $account['password_hash'])) {
+        if (!$account || !$account['is_active'] || !password_verify($password, $account['password_hash'])) {
             $error = 'Incorrect email or password.';
         } else {
             // Start a fresh session ID to prevent session fixation attacks.
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'email' => $account['email'], 'role' => $account['role'],
             ];
             flash('Welcome back to AgriReach!');
-            header('Location: ' . ($account['role'] === 'farmer' ? '/dashboard.php' : '/marketplace.php'));
+            header('Location: ' . ($account['role'] === 'farmer' ? '/dashboard.php' : ($account['role'] === 'admin' ? '/admin.php' : '/dashboard.php')));
             exit;
         }
     }

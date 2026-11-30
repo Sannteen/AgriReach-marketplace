@@ -46,7 +46,9 @@ function db(): PDO
     }
 
     // Build the connection address for MySQL.
-    $dsn = "mysql:host=$host;dbname=$database;charset=utf8mb4";
+    $port = getenv('DB_PORT') ?: '3306';
+
+    $dsn = "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4";
 
     try {
         // Connect to MySQL using the supplied credentials.
@@ -91,7 +93,13 @@ function checkCsrf(): void {
 
 // Get the current user's account information from the session.
 function currentUser(): ?array {
-    return $_SESSION['user'] ?? null;
+    if (empty($_SESSION['user']['id'])) return null;
+    $stmt = db()->prepare('SELECT id, full_name, email, role, is_active FROM users WHERE id = ?');
+    $stmt->execute([$_SESSION['user']['id']]);
+    $account = $stmt->fetch();
+    if (!$account || !$account['is_active']) { unset($_SESSION['user']); return null; }
+    unset($account['is_active']);
+    return $_SESSION['user'] = $account;
 }
 
 // Redirect visitors to login if they have not signed in.

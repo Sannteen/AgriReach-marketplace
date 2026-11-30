@@ -4,6 +4,7 @@ require_once dirname(__DIR__) . '/bootstrap.php';
 require_once dirname(__DIR__) . '/Core/view.php';
 require_once dirname(__DIR__) . '/Models/User.php';
 if (currentUser()) { header('Location: /index.php'); exit; }
+require_once dirname(__DIR__) . '/farm-location.php';
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Check the security token before creating a new account.
@@ -19,10 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (strlen($password) < 8) $errors[] = 'Password must contain at least 8 characters.';
     if ($password !== (string)($_POST['confirm_password'] ?? '')) $errors[] = 'Passwords do not match.';
     if (!in_array($role, ['farmer', 'buyer'], true)) $errors[] = 'Choose a valid account type.';
+    $location = farmLocation($role, $phone, $errors);
     if (!$errors) {
         try {
             // Hash the password before saving the account to MySQL.
-            UserModel::create($name, $email, password_hash($password, PASSWORD_DEFAULT), $phone ?: null, $role);
+            UserModel::create($name, $email, password_hash($password, PASSWORD_DEFAULT), $phone ?: null, $role, $location);
             flash('Account created successfully. Please log in.');
             header('Location: /login.php'); exit;
         } catch (PDOException $exception) {

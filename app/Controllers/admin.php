@@ -8,6 +8,7 @@ $user = requireLogin();
 if ($user['role'] !== 'admin') { http_response_code(403); exit('Administrator access required.'); }
 // Count users and listings to provide an overview of the marketplace.
 $usersCount = UserModel::countAll();
+$accounts = UserModel::all();
 $adminCounts = ProductModel::adminCounts();
 $productsCount = $adminCounts['products'];
 $availableCount = $adminCounts['available'];

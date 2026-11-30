@@ -4,9 +4,11 @@ require_once dirname(__DIR__) . '/bootstrap.php';
 require_once dirname(__DIR__) . '/Core/view.php';
 require_once dirname(__DIR__) . '/Models/Product.php';
 require_once dirname(__DIR__) . '/image-upload.php';
-$user = requireFarmer();
+$user = requireLogin();
+$isAdmin = $user['role'] === 'admin';
+if (!$isAdmin && $user['role'] !== 'farmer') { http_response_code(403); exit; }
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
-$product = ProductModel::ownedById($id ?: 0, (int)$user['id']);
+$product = $isAdmin ? ProductModel::byId($id ?: 0) : ProductModel::ownedById($id ?: 0, (int)$user['id']);
 if (!$product) { http_response_code(404); exit('Product not found.'); }
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -21,11 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             $imagePath = $newImage ?? $product['image_path'];
             // Update only the listing owned by this farmer.
-            ProductModel::update((int)$id, (int)$user['id'], $name, $description, $category, $price, $unit, $quantity, $delivery, $pickup, $status, $imagePath);
+            ProductModel::update((int)$id, (int)$product['farmer_id'], $name, $description, $category, $price, $unit, $quantity, $delivery, $pickup, $status, $imagePath);
             // Remove the previous photo only after MySQL has saved the new one.
             if ($newImage) removeProductImage($product['image_path']);
             flash('Your product has been updated.');
-            header('Location: /dashboard.php'); exit;
+            header('Location: ' . ($isAdmin ? '/admin.php' : '/dashboard.php')); exit;
         } catch (Throwable $exception) {
             removeProductImage($newImage);
             error_log('Edit product error: ' . $exception->getMessage());

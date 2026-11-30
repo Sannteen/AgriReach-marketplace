@@ -34,14 +34,14 @@ $user = currentUser();
                 <?php if ($user && $user['role'] === 'admin'): ?>
                     <li class="nav-item"><a class="nav-link <?= $activePage === 'admin' ? 'active' : '' ?>" href="/admin.php">Admin Dashboard</a></li>
                 <?php endif; ?>
-                <?php if ($user && $user['role'] === 'farmer'): ?>
-                    <li class="nav-item"><a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="/dashboard.php">Farmer Dashboard</a></li>
+                <?php if ($user && in_array($user['role'], ['farmer','buyer'], true)): ?>
+                    <li class="nav-item"><a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="/dashboard.php"><?= e(ucfirst($user['role'])) ?> Dashboard</a></li>
                 <?php endif; ?>
             </ul>
 
             <div class="d-flex gap-2 nav-actions align-items-center">
                 <?php if ($user): ?>
-                    <span class="small text-muted">Hi, <?= e($user['full_name']) ?></span>
+                    <a class="btn btn-outline-success" href="/profile.php">My Profile</a><span class="small text-muted">Hi, <?= e($user['full_name']) ?></span>
                     <form method="post" action="/logout.php" class="m-0">
                         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
                         <button class="btn btn-outline-success" type="submit">Log Out</button>

@@ -1,0 +1,1 @@
+<section class="section-space"><div class="container"><h1>Buyer Dashboard</h1><p>Welcome, <?= e($user['full_name']) ?>.</p><a class="btn btn-success" href="/marketplace.php">Browse produce</a> <a class="btn btn-outline-success" href="/profile.php">My Profile</a></div></section>
