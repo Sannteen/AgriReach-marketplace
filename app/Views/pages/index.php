@@ -37,14 +37,24 @@
         </div>
 
         <div class="row g-3">
-            <div class="col-md-6"><a class="category-card" href="/marketplace.php?category=Vegetables"><span>🥦</span><strong>Vegetables</strong><small>Fresh greens and more</small></a></div>
-            <div class="col-md-6"><a class="category-card" href="/marketplace.php?category=Fruits"><span>🍌</span><strong>Fruits</strong><small>Sweet seasonal harvests</small></a></div>
-            <div class="col-md-6"><a class="category-card" href="/marketplace.php?category=Ground+Provisions"><span>🍠</span><strong>Ground Provisions</strong><small>Traditional Jamaican staples</small></a></div>
-            <div class="col-md-6"><a class="category-card" href="/marketplace.php?category=Eggs"><span>🥚</span><strong>Eggs</strong><small>Fresh from local farms</small></a></div>
+            <div class="col-md-6"><a class="category-card" href="/marketplace.php?category=Vegetables"><span class="category-photo"><img src="/assets/img/categories/Vegetables.webp" alt="" class="category-img"></span><strong>Vegetables</strong><small>Fresh greens and more</small></a></div>
+            <div class="col-md-6"><a class="category-card" href="/marketplace.php?category=Fruits"><span class="category-photo"><img src="/assets/img/categories/Fruits.webp" alt="" class="category-img"></span><strong>Fruits</strong><small>Sweet seasonal harvests</small></a></div>
+            <div class="col-md-6"><a class="category-card" href="/marketplace.php?category=Ground+Provisions"><span class="category-photo"><img src="/assets/img/categories/Ground-Provisions.webp" alt="" class="category-img"></span><strong>Ground Provisions</strong><small>Traditional Jamaican staples</small></a></div>
+            <div class="col-md-6"><a class="category-card" href="/marketplace.php?category=Eggs"><span class="category-photo"><img src="/assets/img/categories/Eggs.webp" alt="" class="category-img"></span><strong>Eggs</strong><small>Fresh from local farms</small></a></div>
         </div>
 
     </div>
 </section>
+
+<!-- Banner between the categories and featured produce. -->
+<section class="section-space pt-0">
+    <div class="container">
+        <a href="/marketplace.php?category=Eggs">
+            <img src="/assets/img/banner-eggs.jpg" alt="Millie's Farm Eggs: Farm fresh, naturally best" class="img-fluid w-100 home-banner">
+        </a>
+    </div>
+</section>
+
 
 <!-- Display a selection of product cards using the reusable card component. -->
 <section class="section-space bg-soft">
@@ -76,7 +86,36 @@
                 <p>Show buyers what you have available and connect with interested customers directly.</p>
                 <a href="/register.php" class="btn btn-light">Create Farmer Account →</a>
             </div>
-            <div class="join-icon" aria-hidden="true">🌾</div>
+            <div class="join-photo" role="img" aria-label="Two farmers reviewing their crops sales"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Highlights strip shown under the farmers banner. -->
+<section class="pb-4">
+    <div class="container">
+        <div class="feature-strip">
+
+            <div class="feature-item">
+                <span class="feature-icon"><i>🌿</i></span>
+                <div><strong>Farm Fresh</strong><small>Produce listed directly by local farmers</small></div>
+            </div>
+
+            <div class="feature-item">
+                <span class="feature-icon"><i>👨‍🌾</i></span>
+                <div><strong>Local Farmers</strong><small>Buy from growers across Jamaica's parishes</small></div>
+            </div>
+
+            <div class="feature-item">
+                <span class="feature-icon"><i>🚚</i></span>
+                <div><strong>Pickup or Delivery</strong><small>Farmers choose how you receive your order</small></div>
+            </div>
+
+            <div class="feature-item">
+                <span class="feature-icon"><i>🔍</i></span>
+                <div><strong>Easy to Find</strong><small>Search by crop, category or parish</small></div>
+            </div>
+
         </div>
     </div>
 </section>

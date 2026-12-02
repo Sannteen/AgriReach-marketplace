@@ -38,7 +38,15 @@ $user = currentUser();
                     <li class="nav-item"><a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="/dashboard.php"><?= e(ucfirst($user['role'])) ?> Dashboard</a></li>
                 <?php endif; ?>
             </ul>
+            </ul>
 
+<!-- Search bar shown to everyone, whether signed in or not. -->
+<form class="nav-search d-flex me-lg-5" role="search" method="get" action="/marketplace.php">
+    <input class="form-control" type="search" name="search" maxlength="100" placeholder="Search produce..." aria-label="Search produce">
+    <button class="btn btn-success" type="submit" aria-label="Search">🔍</button>
+</form>
+
+<div class="d-flex gap-2 nav-actions align-items-center">
             <div class="d-flex gap-2 nav-actions align-items-center">
                 <?php if ($user): ?>
                     <a class="btn btn-outline-success" href="/profile.php">My Profile</a><span class="small text-muted">Hi, <?= e($user['full_name']) ?></span>

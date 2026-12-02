@@ -79,6 +79,16 @@ a {
     color:var(--green)!important;
 }
 
+.nav-search { gap: 12px; margin: 32px 0 12px; }
+.nav-search .form-control { width: 150px; border-radius: 10px; padding: .55rem .8rem; }
+.nav-search .btn { padding: .55rem .85rem; }
+@media (min-width: 1200px) { .nav-search .form-control { width: 220px; } }
+@media (max-width: 991px) {
+    .nav-search { margin: 12px 0 0; width: 100%; }
+    .nav-search .form-control { width: 100%; }
+}
+
+
 .section-space {
     padding:76px 0;
 }
@@ -482,4 +492,117 @@ a {
     .auth-card {
         padding:25px;
     }
+}
+
+.home-banner {
+    display: block;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(21, 60, 43, .12);
+}
+
+/* Join banner: farmers photo that fades into the dark green background. */
+.join-banner {
+    position: relative;
+    overflow: hidden;
+}
+
+.join-banner > div:first-child {
+    position: relative;
+    z-index: 1;
+}
+
+.join-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 48%;
+    background: url('/assets/img/Farmers.jpg') center 30% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 25%, #000 60%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.55) 25%, #000 60%);
+}
+
+@media (max-width: 767px) {
+    .join-photo {
+        width: 100%;
+        opacity: .25;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* Category photos: small, showing the produce's natural shape. */
+.category-card .category-photo {
+    height: 100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-img {
+    max-height: 100%;
+    max-width: 70%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .15));
+    transition: transform .2s;
+}
+
+.category-card:hover .category-img {
+    transform: scale(1.08);
+}
+
+/* Highlights strip: four feature items in one rounded white card. */
+.feature-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: linear-gradient(115deg, #eff8ed 0%, #f8f8e8 100%);
+    border: 1px solid #e3ebe3;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(21, 60, 43, .10);
+    padding: 22px 8px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 22px;
+    border-right: 1px solid #e3ebe3;
+}
+
+.feature-item:last-child { border-right: 0; }
+
+.feature-icon {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Turns the emoji into a white icon so it matches the green circle. */
+.feature-icon i {
+    font-style: normal;
+    filter: brightness(0) invert(1);
+}
+
+.feature-item strong { display: block; color: var(--dark); font-size: .95rem; }
+.feature-item small { display: block; color: var(--muted); line-height: 1.35; }
+
+@media (max-width: 991px) {
+    .feature-strip { grid-template-columns: repeat(2, 1fr); row-gap: 8px; }
+    .feature-item:nth-child(2) { border-right: 0; }
+}
+
+@media (max-width: 575px) {
+    .feature-strip { grid-template-columns: 1fr; }
+    .feature-item { border-right: 0; border-bottom: 1px solid #e3ebe3; padding: 14px 16px; }
+    .feature-item:last-child { border-bottom: 0; }
 }
