@@ -6,7 +6,7 @@ class ProductModel {
         return db()->query("SELECT p.*, u.full_name AS farmer FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available' ORDER BY p.created_at DESC LIMIT 3")->fetchAll();
     }
     // Search produce safely using prepared parameters supplied by the controller.
-    public static function search(string $search, string $category): array {
+    public static function search(string $search, string $category, string $parish = ''): array {
         $sql = "SELECT p.*, u.full_name AS farmer FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available'";
         $params = [];
         if ($search !== '') { $sql .= ' AND (p.name LIKE ? OR p.description LIKE ? OR u.full_name LIKE ?)'; $term = '%' . $search . '%'; $params = [$term, $term, $term]; }
