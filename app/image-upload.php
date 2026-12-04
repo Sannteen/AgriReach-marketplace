@@ -1,6 +1,10 @@
 <?php
 // Validate an uploaded produce photo and save it with a random filename.
 function saveProductImage(array $file): string {
+    // Shared database records must not point to files stored only on a developer PC.
+    if (usesRemoteImageStorage()) {
+        throw new RuntimeException('Upload or replace photos on the public AgriReach website.');
+    }
     // Reject incomplete uploads and files larger than 3 MB.
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
         throw new RuntimeException('The photo could not be uploaded.');
@@ -33,6 +37,7 @@ function saveProductImage(array $file): string {
 
 // Delete only images stored in the managed product photo folder.
 function removeProductImage(?string $path): void {
+    if (usesRemoteImageStorage()) return;
     if (!$path || !preg_match('~^/uploads/products/[a-f0-9]{32}\.(jpg|png|webp)$~', $path)) return;
     $file = dirname(__DIR__) . '/public' . $path;
     if (is_file($file)) @unlink($file);
@@ -40,5 +45,14 @@ function removeProductImage(?string $path): void {
 
 // Display only approved product photo paths in browser markup.
 function productImageUrl(?string $path): ?string {
-    return $path && preg_match('~^/uploads/products/[a-f0-9]{32}\.(jpg|png|webp)$~', $path) ? $path : null;
+    if (!$path || !preg_match('~^/uploads/products/[a-f0-9]{32}\.(jpg|png|webp)$~', $path)) return null;
+    if (usesRemoteImageStorage() && !is_file(dirname(__DIR__) . '/public' . $path)) {
+        return 'https://agrireachjm-marketplace.duckdns.org' . $path;
+    }
+    return $path;
+}
+
+// The Windows Docker configuration reaches the shared Oracle database through SSH.
+function usesRemoteImageStorage(): bool {
+    return getenv('DB_HOST') === 'host.docker.internal';
 }

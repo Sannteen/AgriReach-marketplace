@@ -3,11 +3,11 @@
 class ProductModel {
     // Show the newest available produce on the homepage.
     public static function featured(): array {
-        return db()->query("SELECT p.*, u.full_name AS farmer FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available' ORDER BY p.created_at DESC LIMIT 3")->fetchAll();
+        return db()->query("SELECT p.*, u.full_name AS farmer, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available' AND u.is_active = 1 ORDER BY p.created_at DESC LIMIT 3")->fetchAll();
     }
     // Search produce safely using prepared parameters supplied by the controller.
-    public static function search(string $search, string $category): array {
-        $sql = "SELECT p.*, u.full_name AS farmer FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available'";
+    public static function search(string $search, string $category, string $parish = ''): array {
+        $sql = "SELECT p.*, u.full_name AS farmer, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available' AND u.is_active = 1";
         $params = [];
         if ($search !== '') { $sql .= ' AND (p.name LIKE ? OR p.description LIKE ? OR u.full_name LIKE ?)'; $term = '%' . $search . '%'; $params = [$term, $term, $term]; }
         if ($category !== '') { $sql .= ' AND p.category = ?'; $params[] = $category; }
@@ -17,7 +17,7 @@ class ProductModel {
     }
     // Find one publicly available listing and its farmer's contact details.
     public static function publicById(int $id): array|false {
-        $stmt = db()->prepare("SELECT p.*, u.full_name AS farmer, u.email AS farmer_email, u.phone AS farmer_phone FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.id = ? AND p.status = 'available' LIMIT 1");
+        $stmt = db()->prepare("SELECT p.*, u.full_name AS farmer, u.email AS farmer_email, u.phone AS farmer_phone, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.id = ? AND p.status = 'available' AND u.is_active = 1 LIMIT 1");
         $stmt->execute([$id]); return $stmt->fetch();
     }
     // Count a farmer's total and available listings.

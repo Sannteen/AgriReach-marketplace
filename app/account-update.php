@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!password_verify((string)($_POST['current_password'] ?? ''), $account['password_hash'])) $errors[] = 'Current password is incorrect.';
         $password = (string)($_POST['new_password'] ?? '');
         if ($password !== '') {
-            if (strlen($password) < 8 || strlen($password) > 72 || $password !== ($_POST['confirm_password'] ?? '')) $errors[] = 'New passwords must match and contain 8–72 bytes.';
+            if (strlen($password) < 8 || strlen($password) > 72 || str_contains($password, "\0") || $password !== ($_POST['confirm_password'] ?? '')) $errors[] = 'New passwords must match and contain 8–72 bytes.';
             else $hash = password_hash($password, PASSWORD_DEFAULT);
         }
     }

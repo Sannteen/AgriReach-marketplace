@@ -1,7 +1,7 @@
 <?php
 // This file is shared by the add and edit product pages.
-$categories = ['Vegetables', 'Fruits', 'Ground Provisions', 'Eggs'];
-$units = ['lb', 'kg', 'each', 'dozen', 'bundle', 'bag','tray'];
+$categories = ['Vegetables', 'Fruits', 'Ground Provisions', 'Eggs', 'Poultry', 'Legumes', 'Herbs and Spices', 'Spices', 'Other Farm Products'];
+$units = ['lb', 'kg', 'each', 'dozen', 'bundle', 'bag','tray','bottle','head'];
 // Use submitted values after an error, otherwise use existing product values.
 $values = $_POST ?: ($product ?? []);
 // Format the current input value for safe display in a form field.
@@ -22,8 +22,8 @@ if (!function_exists('field')) { function field(array $values, string $name, $de
 </div>
 <!-- Let the farmer add or replace a produce photo. -->
 <div class="mt-3"><label for="product_image" class="form-label fw-semibold">Produce photo (optional)</label>
-<input class="form-control" type="file" name="product_image" id="product_image" accept="image/jpeg,image/png,image/webp">
-<div class="form-text">JPEG, PNG or WebP; maximum 3 MB. Leave blank when editing to keep the existing photo.</div>
+<input class="form-control" type="file" name="product_image" id="product_image" <?= usesRemoteImageStorage() ? 'disabled' : '' ?> accept="image/jpeg,image/png,image/webp">
+<div class="form-text"><?= usesRemoteImageStorage() ? 'Upload or replace photos on the public website.' : 'JPEG, PNG or WebP; maximum 3 MB. Leave blank when editing to keep the existing photo.' ?></div>
 <?php if (!empty($product['image_path']) && productImageUrl($product['image_path'])): ?>
 <img class="mt-3 rounded border" style="max-width:200px;max-height:150px;object-fit:cover" src="<?= e(productImageUrl($product['image_path'])) ?>" alt="Current produce photo">
 <?php endif; ?></div>
