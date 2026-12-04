@@ -3,11 +3,11 @@
 class ProductModel {
     // Show the newest available produce on the homepage.
     public static function featured(): array {
-        return db()->query("SELECT p.*, u.full_name AS farmer, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available' AND u.is_active = 1 ORDER BY p.created_at DESC LIMIT 3")->fetchAll();
+        return db()->query("SELECT p.*, u.full_name AS farmer, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available' AND u.is_active = 1 AND u.approval_status = 'approved' ORDER BY p.created_at DESC LIMIT 3")->fetchAll();
     }
     // Search produce safely using prepared parameters supplied by the controller.
     public static function search(string $search, string $category, string $parish = ''): array {
-        $sql = "SELECT p.*, u.full_name AS farmer, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available' AND u.is_active = 1";
+        $sql = "SELECT p.*, u.full_name AS farmer, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.status = 'available' AND u.is_active = 1 AND u.approval_status = 'approved'";
         $params = [];
         if ($search !== '') { $sql .= ' AND (p.name LIKE ? OR p.description LIKE ? OR u.full_name LIKE ?)'; $term = '%' . $search . '%'; $params = [$term, $term, $term]; }
         if ($category !== '') { $sql .= ' AND p.category = ?'; $params[] = $category; }
@@ -15,9 +15,19 @@ class ProductModel {
         $sql .= ' ORDER BY p.created_at DESC LIMIT 100';
         $stmt = db()->prepare($sql); $stmt->execute($params); return $stmt->fetchAll();
     }
+    // Only approved, active farmers have a public storefront.
+    public static function publicFarmer(int $id): array|false {
+        $stmt = db()->prepare("SELECT id, full_name, farm_name, parish, community FROM users WHERE id = ? AND role = 'farmer' AND is_active = 1 AND approval_status = 'approved'");
+        $stmt->execute([$id]); return $stmt->fetch();
+    }
+    // Show all available listings for this farmer, without the marketplace limit.
+    public static function publicFarmerProducts(int $id): array {
+        $stmt = db()->prepare("SELECT p.*, u.full_name AS farmer, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.farmer_id = ? AND p.status = 'available' AND p.quantity > 0 AND u.role = 'farmer' AND u.is_active = 1 AND u.approval_status = 'approved' ORDER BY p.created_at DESC, p.id DESC");
+        $stmt->execute([$id]); return $stmt->fetchAll();
+    }
     // Find one publicly available listing and its farmer's contact details.
     public static function publicById(int $id): array|false {
-        $stmt = db()->prepare("SELECT p.*, u.full_name AS farmer, u.email AS farmer_email, u.phone AS farmer_phone, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.id = ? AND p.status = 'available' AND u.is_active = 1 LIMIT 1");
+        $stmt = db()->prepare("SELECT p.*, u.full_name AS farmer, u.email AS farmer_email, u.phone AS farmer_phone, u.farm_name, u.parish, u.community FROM products p JOIN users u ON u.id = p.farmer_id WHERE p.id = ? AND p.status = 'available' AND u.is_active = 1 AND u.approval_status = 'approved' LIMIT 1");
         $stmt->execute([$id]); return $stmt->fetch();
     }
     // Count a farmer's total and available listings.

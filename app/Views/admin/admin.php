@@ -6,11 +6,16 @@
 <div class="col-md-4"><div class="stat-card"><span>All Listings</span><strong><?= $productsCount ?></strong></div></div>
 <div class="col-md-4"><div class="stat-card"><span>Available Listings</span><strong><?= $availableCount ?></strong></div></div>
 </div>
+<h2 class="h4">Pending farmer approvals</h2>
+<?php foreach ($accounts as $a): if ($a['role'] !== 'farmer' || $a['approval_status'] !== 'pending') continue; ?>
+<form method="post" class="border rounded p-3 mb-2"><input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>"><input type="hidden" name="id" value="<?= (int)$a['id'] ?>"><strong><?= e($a['full_name']) ?></strong> · <?= e($a['email']) ?> <a href="/admin-user.php?id=<?= (int)$a['id'] ?>">Review profile</a> <button class="btn btn-success btn-sm" name="decision" value="approved">Approve</button> <button class="btn btn-outline-danger btn-sm" name="decision" value="rejected">Reject</button></form>
+<?php endforeach; ?>
+<p><a href="/orders.php" class="btn btn-outline-success">View all orders</a> <a class="btn btn-outline-success" href="/profile.php">My Profile</a></p>
 <h2 class="h4 mb-3">Manage users</h2>
 <p>Farmers: <?= count(array_filter($accounts, fn($a) => $a['role'] === 'farmer')) ?> | Buyers: <?= count(array_filter($accounts, fn($a) => $a['role'] === 'buyer')) ?></p>
 <div class="table-responsive"><table class="table bg-white"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Manage</th></tr></thead><tbody>
 <?php foreach ($accounts as $account): ?>
-<tr><td><?= e($account['full_name']) ?></td><td><?= e($account['email']) ?></td><td><?= e($account['role']) ?></td><td><?= $account['is_active'] ? 'Active' : 'Suspended' ?></td><td>
+<tr><td><?= e($account['full_name']) ?></td><td><?= e($account['email']) ?></td><td><?= e($account['role']) ?></td><td><?= $account['is_active'] ? 'Active' : 'Suspended' ?> · <?= e($account['approval_status']) ?></td><td>
 <?php if ($account['role'] !== 'admin'): ?><a href="/admin-user.php?id=<?= (int)$account['id'] ?>" class="btn btn-sm btn-outline-success">Manage account</a><?php endif; ?>
 </td></tr><?php endforeach; ?></tbody></table></div>
 <h2 class="h4 mb-3">All Product Listings</h2>

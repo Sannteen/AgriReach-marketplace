@@ -1,0 +1,1 @@
+<section class="section-space"><div class="container"><h1>Farmer application</h1><p>Status: <?= e(ucfirst($user['approval_status'])) ?></p><p>Only approved farmers can list produce or receive orders. Contact the administrator for assistance.</p><a class="btn btn-outline-success" href="/profile.php">My Profile</a></div></section>

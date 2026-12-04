@@ -3,6 +3,8 @@
 $pageTitle = $pageTitle ?? 'AgriReach Marketplace';
 $activePage = $activePage ?? '';
 $user = currentUser();
+require_once dirname(__DIR__, 2).'/Models/Order.php';
+$navUnread = $user ? array_sum(OrderModel::unreadCounts($user)) : 0;
 ?>
 <!doctype html>
 <html lang="en">
@@ -13,8 +15,7 @@ $user = currentUser();
     <title><?= e($pageTitle) ?> | AgriReach</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="icon" type="image/png" href="/assets/img/favicon3.1.png">
-    
+    <link rel="icon" type="image/png" href="/assets/img/favicon2.png">
 </head>
 <body>
 
@@ -37,7 +38,7 @@ $user = currentUser();
                     <li class="nav-item"><a class="nav-link <?= $activePage === 'admin' ? 'active' : '' ?>" href="/admin.php">Admin Dashboard</a></li>
                 <?php endif; ?>
                 <?php if ($user && in_array($user['role'], ['farmer','buyer'], true)): ?>
-                    <li class="nav-item"><a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="/dashboard.php"><?= e(ucfirst($user['role'])) ?> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="/dashboard.php"><?= e(ucfirst($user['role'])) ?> Dashboard<?php if ($navUnread): ?> <span class="badge bg-danger" aria-label="<?= (int)$navUnread ?> unread messages"><?= (int)$navUnread ?></span><?php endif; ?></a></li>
                 <?php endif; ?>
             </ul>
 
@@ -49,7 +50,7 @@ $user = currentUser();
 
             <div class="d-flex gap-2 nav-actions align-items-center">
                 <?php if ($user): ?>
-                    <a class="btn btn-outline-success" href="/profile.php">My Profile</a><span class="small text-muted">Hi, <?= e($user['full_name']) ?></span>
+                    <span class="small text-muted">Hi, <?= e($user['full_name']) ?></span>
                     <form method="post" action="/logout.php" class="m-0">
                         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
                         <button class="btn btn-outline-success" type="submit">Log Out</button>

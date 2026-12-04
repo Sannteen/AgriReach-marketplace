@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             // Hash the password before saving the account to MySQL.
             UserModel::create($name, $email, password_hash($password, PASSWORD_DEFAULT), $phone ?: null, $role, $location);
-            flash('Account created successfully. Please log in.');
+            flash($role === 'farmer' ? 'Application submitted. Log in to check approval status.' : 'Account created successfully. Please log in.');
             header('Location: /login.php'); exit;
         } catch (PDOException $exception) {
             // Show a friendly error if the email address is already registered.

@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action !== 'profile') {
         } elseif (UserModel::resetPassword((int)$account['id'], password_hash($password, PASSWORD_DEFAULT))) {
             flash('Password reset successfully.');
             header('Location: /admin-user.php?id=' . (int)$account['id']); exit;
-        } else { $errors[] = 'Account no longer available.'; }
+        } else { $errors[] = 'Account cannot be deleted if it has order history. Suspend it instead.'; }
     } elseif ($action === 'delete_account') {
         if (($_POST['confirm_delete'] ?? '') !== 'DELETE') {
             $errors[] = 'Type DELETE to confirm permanent removal.';
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action !== 'profile') {
             // MySQL cascades listing deletion. Keep image files for manual cleanup on the host.
             flash('User and associated listings deleted.');
             header('Location: /admin.php'); exit;
-        } else { $errors[] = 'Account no longer available.'; }
+        } else { $errors[] = 'Account cannot be deleted if it has order history. Suspend it instead.'; }
     } else { http_response_code(400); exit('Invalid action.'); }
 } else {
     require dirname(__DIR__) . '/account-update.php';

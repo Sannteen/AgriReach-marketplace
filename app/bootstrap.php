@@ -12,6 +12,8 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
+date_default_timezone_set('America/Jamaica');
+
 // Escape database values before displaying them inside HTML.
 function e($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -57,6 +59,8 @@ function db(): PDO
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
+        
+        $pdo->exec("SET SESSION time_zone = '-05:00'");
 
     } catch (PDOException $exception) {
 
@@ -94,7 +98,7 @@ function checkCsrf(): void {
 // Get the current user's account information from the session.
 function currentUser(): ?array {
     if (empty($_SESSION['user']['id'])) return null;
-    $stmt = db()->prepare('SELECT id, full_name, email, role, is_active FROM users WHERE id = ?');
+    $stmt = db()->prepare('SELECT id, full_name, email, role, is_active, approval_status FROM users WHERE id = ?');
     $stmt->execute([$_SESSION['user']['id']]);
     $account = $stmt->fetch();
     if (!$account || !$account['is_active']) { unset($_SESSION['user']); return null; }
@@ -114,7 +118,7 @@ function requireLogin(): array {
 // Restrict product management pages to farmer accounts.
 function requireFarmer(): array {
     $user = requireLogin();
-    if ($user['role'] !== 'farmer') {
+    if ($user['role'] !== 'farmer' || $user['approval_status'] !== 'approved') {
         http_response_code(403);
         exit('Only farmer accounts can manage produce listings.');
     }

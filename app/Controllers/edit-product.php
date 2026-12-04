@@ -6,7 +6,7 @@ require_once dirname(__DIR__) . '/Models/Product.php';
 require_once dirname(__DIR__) . '/image-upload.php';
 $user = requireLogin();
 $isAdmin = $user['role'] === 'admin';
-if (!$isAdmin && $user['role'] !== 'farmer') { http_response_code(403); exit; }
+if (!$isAdmin && ($user['role'] !== 'farmer' || $user['approval_status'] !== 'approved')) { http_response_code(403); exit; }
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $product = $isAdmin ? ProductModel::byId($id ?: 0) : ProductModel::ownedById($id ?: 0, (int)$user['id']);
 if (!$product) { http_response_code(404); exit('Product not found.'); }
