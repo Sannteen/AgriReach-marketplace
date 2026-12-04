@@ -45,24 +45,19 @@ services:
     image: mysql:8.4
 
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:3307:3306"
 
     # Read database credentials from the private .env file.
     environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?MYSQL_DATABASE is required}
+      MYSQL_USER: ${MYSQL_USER:?MYSQL_USER is required}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD is required}
 
-      # Read the existing root password from the .env file.
-      MYSQL_ROOT_PASSWORD: local_root_password #${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+    # Restrict database access to the local computer.
+    ports:
+      - "127.0.0.1:3306:3306"
 
-      # Use the existing AgriReach database.
-      MYSQL_DATABASE: agrireach
-
-      # Use the existing AgriReach database account.
-      MYSQL_USER: agrireach_user
-
-      # Read the existing MySQL user password from the .env file.
-      MYSQL_PASSWORD: Password1!
-
+    # Preserve existing database records.
     volumes:
       - db_data:/var/lib/mysql
 
