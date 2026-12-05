@@ -12,3 +12,6 @@ Thumbs.db
 # Keep uploaded product images out of GitHub.
 public/uploads/products/*
 !public/uploads/products/.gitkeep
+
+# Composer dependencies.
+vendor/

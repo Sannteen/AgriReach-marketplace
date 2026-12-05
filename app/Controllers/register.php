@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 EmailService::notifyAdministrators($name, $email);
             } else {
             // Send the buyer's account confirmation.
-                EmailService::notifyAdministrators($name, $email);
+                EmailService::sendBuyerConfirmation($name, $email);
             }
 
             flash(
