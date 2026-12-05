@@ -1,4 +1,3 @@
-
 <?php
 
 // Load SMTP configuration from environment variables.
