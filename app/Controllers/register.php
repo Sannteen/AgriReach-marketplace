@@ -3,6 +3,7 @@
 require_once dirname(__DIR__) . '/bootstrap.php';
 require_once dirname(__DIR__) . '/Core/view.php';
 require_once dirname(__DIR__) . '/Models/User.php';
+require_once dirname(__DIR__) . '/Services/EmailService.php';
 if (currentUser()) { header('Location: /index.php'); exit; }
 require_once dirname(__DIR__) . '/farm-location.php';
 $errors = [];
@@ -25,8 +26,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             // Hash the password before saving the account to MySQL.
             UserModel::create($name, $email, password_hash($password, PASSWORD_DEFAULT), $phone ?: null, $role, $location);
-            flash($role === 'farmer' ? 'Application submitted. Log in to check approval status.' : 'Account created successfully. Please log in.');
-            header('Location: /login.php'); exit;
+            // Send the appropriate email notifications.
+            if ($role === 'farmer') {
+            // Notify the farmer that the application was received.
+                EmailService::sendFarmerConfirmation($name, $email);
+
+            // Notify all active administrators about the new application.
+                EmailService::notifyAdministrators($name, $email);
+            } else {
+            // Send the buyer's account confirmation.
+                EmailService::sendBuyerConfirmation($name, $email);
+            }
+
+            flash(
+                $role === 'farmer'
+                    ? 'Application submitted. Log in to check approval status.'
+                    : 'Account created successfully. Please log in.'
+            );
+            header('Location: /login.php');
+            exit;
+
         } catch (PDOException $exception) {
             // Show a friendly error if the email address is already registered.
             if ($exception->getCode() === '23000') $errors[] = 'An account with this email already exists.';

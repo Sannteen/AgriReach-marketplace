@@ -21,8 +21,19 @@ services:
       DB_USER: ${DB_USER:-${MYSQL_USER}}
       DB_PASSWORD: ${DB_PASSWORD:-${MYSQL_PASSWORD}}
 
+      # Mailpit SMTP configuration for development.
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_USERNAME: ""
+      MAIL_PASSWORD: ""
+      MAIL_AUTH: "false"
+      MAIL_ENCRYPTION: none
+      MAIL_FROM: notifications@agrireach.local
+      MAIL_FROM_NAME: AgriReach
+
     depends_on:
       - db
+      - mailpit
 
   # Run the Nginx web server.
   web:
@@ -55,11 +66,21 @@ services:
 
     # Restrict database access to the local computer.
     ports:
-      - "127.0.0.1:3306:3306"
+      - "127.0.0.1:3307:3306"
 
     # Preserve existing database records.
     volumes:
       - db_data:/var/lib/mysql
+
+   # Run Mailpit for local email testing.
+  mailpit:
+    image: axllent/mailpit:latest
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8025:8025"
+
 
 # Persistent MySQL storage.
 volumes:
