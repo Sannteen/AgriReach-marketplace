@@ -22,14 +22,14 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-${MYSQL_PASSWORD}}
 
       # Mailpit SMTP configuration for development.
-      MAIL_HOST: mailpit
-      MAIL_PORT: 1025
-      MAIL_USERNAME: ""
-      MAIL_PASSWORD: ""
-      MAIL_AUTH: "false"
-      MAIL_ENCRYPTION: none
-      MAIL_FROM: notifications@agrireach.local
-      MAIL_FROM_NAME: AgriReach
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_AUTH: ${MAIL_AUTH:-false}
+      MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-none}
+      MAIL_FROM: ${MAIL_FROM:-notifications@agrireach.local}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-AgriReach}
 
     depends_on:
       - db
@@ -72,7 +72,7 @@ services:
     volumes:
       - db_data:/var/lib/mysql
 
-   # Run Mailpit for local email testing.
+  # Run Mailpit for local email testing.
   mailpit:
     image: axllent/mailpit:latest
 
@@ -81,7 +81,7 @@ services:
     ports:
       - "127.0.0.1:8025:8025"
 
-
 # Persistent MySQL storage.
 volumes:
   db_data:
+

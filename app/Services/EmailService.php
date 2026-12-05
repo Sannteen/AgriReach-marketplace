@@ -4,8 +4,6 @@
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
-
 class EmailService
 {
     /**
@@ -18,9 +16,12 @@ class EmailService
         string $htmlBody
     ): bool {
         try {
+            
+            require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
             $config = require dirname(__DIR__) . '/Config/mail.php';
 
             $mail = new PHPMailer(true);
+            $mail->Timeout = 10;
 
             $mail->isSMTP();
             $mail->Host = $config['host'];
