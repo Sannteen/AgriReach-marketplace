@@ -31,11 +31,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Notify the farmer that the application was received.
                 EmailService::sendFarmerConfirmation($name, $email);
 
-            // Notify all active administrators about the new application.
+            // Notify all active administrators about the new application
                 EmailService::notifyAdministrators($name, $email);
             } else {
             // Send the buyer's account confirmation.
-                EmailService::sendBuyerConfirmation($name, $email);
+                EmailService::notifyAdministrators($name, $email);
             }
 
             flash(
