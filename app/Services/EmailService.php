@@ -1,4 +1,3 @@
-
 <?php
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -117,7 +116,7 @@ class EmailService
     }
 
     /**
-     * Notify all registered administrators about a new farmer application.
+     *Notify all registered administrators about a new farmer application.
      */
     public static function notifyAdministrators(
         string $farmerName,
